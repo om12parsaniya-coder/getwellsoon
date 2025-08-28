@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Get Well Soon</title>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .page {
+      display: none;
+      max-width: 90%;
+      z-index: 1;
+    }
+    .active { display: block; }
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      background: #ff6f91;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      margin: 10px;
+      cursor: pointer;
+    }
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: 0;
+      font-size: 24px;
+      color: #ff4d6d;
+      animation: floatUp 5s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <h2>Tap here cutie ☺️</h2>
+    <button onclick="nextPage(2)">Tap Here</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <h2>Wrong one 😜</h2>
+    <p>Now tap here 👉</p>
+    <button onclick="nextPage(3)">Tap Here</button>
+    <button onclick="nextPage(3)">Or Here</button>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page3">
+    <h2>💖 For My Favourite Person 💖</h2>
+    <p>
+      Get well soon, Jenny! 🌸<br>
+      You are the most special person to me,<br>
+      and I just want to see your smile shining bright again. 💕<br><br>
+      — From Omi
+    </p>
+  </div>
+
+  <script>
+    function nextPage(n) {
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.remove("active");
+      document.getElementById("page3").classList.remove("active");
+      document.getElementById("page" + n).classList.add("active");
+
+      // Start hearts only on page 3
+      if (n === 3) {
+        setInterval(createHeart, 500);
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
